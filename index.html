@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- Edit src/layout.html and its partials, then run node scripts/build.mjs to regenerate index.html. -->
+<!-- Scroll padding gives section links room to land below the sticky header. -->
+<html lang="en" class="scroll-pt-19 motion-safe:scroll-smooth lg:scroll-pt-21">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kong SokChhean’s portfolio for web design and front-end development.">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>Kong SokChhean — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- These theme values define the shared colors and fonts used by Tailwind classes. -->
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-editorial: "Instrument Serif", Georgia, serif;
+      --color-paper: #f8f5ee;
+      --color-ink: #211e1a;
+      --color-muted: #655e55;
+      --color-line: #ddd6ca;
+      --color-rust: #a9361b;
+      --color-rust-dark: #862811;
+    }
+  </style>
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body id="top" class="bg-paper font-sans text-ink antialiased selection:bg-rust selection:text-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- Define icons once here. Each use element elsewhere refers to one of these symbol IDs. -->
+  <svg aria-hidden="true" class="hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-up-right" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24">
+      <path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24">
+      <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 48 48">
+      <path d="M24 0c1.8 14.6 9.4 22.2 24 24-14.6 1.8-22.2 9.4-24 24C22.2 33.4 14.6 25.8 0 24 14.6 22.2 22.2 14.6 24 0Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- The sticky header stays at the top, and its layer keeps the menu above page content. -->
+  <header class="sticky top-0 z-30 border-b border-line bg-paper">
+    <nav aria-label="Main navigation" class="relative mx-auto grid h-18 max-w-314 grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:h-20 lg:px-10">
+      <a href="#top" class="inline-flex w-fit items-center gap-2.5 rounded-sm font-bold tracking-[-.045em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust">
+        <span aria-hidden="true" class="grid size-9 place-items-center rounded-[.65rem] bg-rust text-sm font-extrabold tracking-[-.06em] text-white">KS.</span>
+        Kong SokChhean
+      </a>
+
+      <ul class="hidden items-center gap-9 text-sm font-semibold text-muted md:flex">
+        <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#work">Work</a></li>
+        <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#about">About</a></li>
+        <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="hidden items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-rust hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust md:inline-flex md:justify-self-end">
+        Let’s talk <svg aria-hidden="true" class="size-4"><use href="#icon-up-right"/></svg>
+      </a>
+
+      <!-- Update both link lists when adding a section. The mobile menu uses native details behavior. -->
+      <details id="mobile-menu" class="group md:hidden">
+        <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line text-ink hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust [&::-webkit-details-marker]:hidden">
+          <span class="sr-only">Toggle navigation</span>
+          <svg aria-hidden="true" class="size-5 group-open:hidden"><use href="#icon-menu"/></svg>
+          <svg aria-hidden="true" class="hidden size-5 group-open:block"><use href="#icon-close"/></svg>
+        </summary>
+        <ul class="absolute inset-x-5 top-full z-10 mt-2 space-y-1 rounded-2xl border border-line bg-paper p-2 text-sm font-semibold shadow-lg sm:inset-x-8">
+          <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#work">Work</a></li>
+          <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#about">About</a></li>
+          <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#contact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <!-- The build script inserts the HTML files below in this order. -->
+  <main id="main" tabindex="-1">
+    <!-- Edit the homepage introduction and calls to action here. -->
+    <section aria-labelledby="hero-title" class="mx-auto grid max-w-314 items-center gap-10 px-5 pt-12 pb-13 sm:px-8 sm:pt-16 md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] md:gap-8 md:pb-15 lg:gap-15 lg:px-10 lg:pt-18 lg:pb-18">
+      <div class="min-w-0">
+        <p class="mb-5 flex items-center gap-3 text-xs font-extrabold tracking-[.21em] text-rust uppercase lg:mb-6">
+          <span aria-hidden="true" class="h-px w-7 bg-rust"></span> Hello, I’m
+        </p>
+        <h1 id="hero-title" class="leading-[.87]">
+          <span class="block text-[clamp(4rem,10vw,7.5rem)] font-extrabold tracking-[-.09em] md:text-[clamp(4rem,8.1vw,7.5rem)]">Kong</span>
+          <span class="mt-[.14em] block font-editorial text-[clamp(4.2rem,13.1vw,8.75rem)] leading-[.81] tracking-[-.055em] text-rust italic md:text-[clamp(4.3rem,9.4vw,8.75rem)]">SokChhean<span aria-hidden="true">.</span></span>
+        </h1>
+        <p class="mt-7 text-lg font-bold tracking-[-.035em] sm:mt-8 sm:text-xl">Web Design &amp; Front-End Development</p>
+        <p class="mt-3 max-w-96 text-base leading-[1.7] text-muted">I’m drawn to clean interfaces, thoughtful details, and websites that feel right on any screen.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+          <a href="#work" class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-rust px-5 text-sm font-bold text-white transition-colors hover:bg-rust-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust sm:px-6">
+            Explore my work <svg aria-hidden="true" class="size-4"><use href="#icon-down"/></svg>
+          </a>
+          <a href="#about" class="inline-flex min-h-12 items-center gap-1.5 rounded-sm text-sm font-bold transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust">
+            About me <svg aria-hidden="true" class="size-4"><use href="#icon-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- The portrait is transparent. The circle and spark are separate decorative layers. -->
+      <div class="relative isolate mx-auto aspect-square w-full max-w-132 min-w-0">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-[10%] -z-10 rounded-full border border-rust/16 bg-rust/6"></div>
+        <img src="assets/images/clay-portrait.webp" alt="3D clay illustration of a teenage developer holding a laptop" width="1024" height="1024" fetchpriority="high" class="size-full object-contain">
+        <svg aria-hidden="true" class="pointer-events-none absolute top-[13%] right-[9%] size-8 text-rust sm:size-11"><use href="#icon-spark"/></svg>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title" class="scroll-mt-6 border-y border-line bg-[#f3efe6]">
+      <div class="mx-auto max-w-314 px-5 py-13 sm:px-8 sm:py-16 lg:px-10 lg:py-18">
+        <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-9">
+          <h2 id="work-title" class="text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-.075em]">Selected work<span class="text-rust">.</span></h2>
+          <p class="max-w-72 text-sm leading-relaxed text-muted sm:text-base">Three concept projects in web design and front-end development.</p>
+        </div>
+
+        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <!-- Duplicate a card to add a project. Its button's data-description supplies the dialog copy. -->
+          <article class="group relative min-w-0 rounded-2xl border border-line bg-paper transition-colors hover:border-rust">
+            <div class="aspect-[4/3] overflow-hidden rounded-t-[calc(1rem-1px)] bg-[#c7bba7]">
+              <img src="assets/images/forma.jpg" alt="Sculptural cream chair in a sunlit studio" width="960" height="720" loading="lazy" class="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
+              <div>
+                <p class="mb-1 text-xs font-semibold text-muted">E-commerce concept</p>
+                <h3 class="text-2xl leading-none font-extrabold tracking-[-.06em]">
+                  <button type="button" aria-haspopup="dialog" data-project data-description="Forma is an online furniture shop concept built around warm photography, a clear product hierarchy, and a storefront that works naturally on smaller screens." class="cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-rust">Forma</button>
+                </h3>
+              </div>
+              <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-line text-rust transition-colors group-hover:border-rust group-hover:bg-rust group-hover:text-white group-focus-within:border-rust"><svg class="size-4"><use href="#icon-up-right"/></svg></span>
+            </div>
+          </article>
+
+          <article class="group relative min-w-0 rounded-2xl border border-line bg-paper transition-colors hover:border-rust">
+            <div class="aspect-[4/3] overflow-hidden rounded-t-[calc(1rem-1px)] bg-[#293c33]">
+              <img src="assets/images/pulse.jpg" alt="Dark finance dashboard with green charts and summary panels" width="960" height="720" loading="lazy" class="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
+              <div>
+                <p class="mb-1 text-xs font-semibold text-muted">Dashboard concept</p>
+                <h3 class="text-2xl leading-none font-extrabold tracking-[-.06em]">
+                  <button type="button" aria-haspopup="dialog" data-project data-description="Pulse is a personal finance dashboard concept. Account summaries give a quick overview, while charts and transaction history let people look more closely at how their spending changes over time." class="cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-rust">Pulse</button>
+                </h3>
+              </div>
+              <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-line text-rust transition-colors group-hover:border-rust group-hover:bg-rust group-hover:text-white group-focus-within:border-rust"><svg class="size-4"><use href="#icon-up-right"/></svg></span>
+            </div>
+          </article>
+
+          <article class="group relative min-w-0 rounded-2xl border border-line bg-paper transition-colors hover:border-rust">
+            <div class="aspect-[4/3] overflow-hidden rounded-t-[calc(1rem-1px)] bg-[#78816b]">
+              <img src="assets/images/fieldnotes.jpg" alt="Hiker with an orange backpack walking toward misty mountain ridges" width="960" height="720" loading="lazy" class="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
+              <div>
+                <p class="mb-1 text-xs font-semibold text-muted">Travel journal concept</p>
+                <h3 class="text-2xl leading-none font-extrabold tracking-[-.06em]">
+                  <button type="button" aria-haspopup="dialog" data-project data-description="Fieldnotes is a digital travel journal concept for hikers. The layout pairs immersive photography with easy-to-scan trail notes and gives longer essays room to breathe." class="cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-rust">Fieldnotes</button>
+                </h3>
+              </div>
+              <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-line text-rust transition-colors group-hover:border-rust group-hover:bg-rust group-hover:text-white group-focus-within:border-rust"><svg class="size-4"><use href="#icon-up-right"/></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit the short biography and add or remove list items to update the areas of interest. -->
+    <section id="about" aria-labelledby="about-title" class="mx-auto grid max-w-314 scroll-mt-6 gap-7 px-5 py-15 sm:px-8 sm:py-20 md:grid-cols-[1fr_1.12fr] md:gap-12 lg:px-10 lg:py-24">
+      <div>
+        <h2 id="about-title" class="text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-.075em]">About me<span class="text-rust">.</span></h2>
+        <p class="mt-2 font-editorial text-[clamp(2.3rem,4.9vw,4.3rem)] leading-none text-rust italic">Hi, I’m Kong.</p>
+      </div>
+      <div class="max-w-xl">
+        <p class="text-lg leading-relaxed text-muted sm:text-xl">My focus is designing and building websites that are easy to use. I enjoy working through how a page should read, how it should respond, and which details make it feel finished.</p>
+        <ul aria-label="Areas of interest" class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+          <li class="rounded-full border border-line px-4 py-2">Web Design</li>
+          <li class="rounded-full border border-line px-4 py-2">Responsive Layouts</li>
+          <li class="rounded-full border border-line px-4 py-2">Tailwind CSS</li>
+          <li class="rounded-full border border-line px-4 py-2">Accessibility</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title" class="mx-auto max-w-314 scroll-mt-6 px-5 pb-10 sm:px-8 sm:pb-14 lg:px-10">
+      <div class="relative isolate grid gap-7 overflow-hidden rounded-3xl bg-[#29211b] p-5 text-paper sm:gap-9 sm:p-9 md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] md:items-start lg:gap-12 lg:p-12">
+        <svg aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-16 -z-10 hidden size-72 text-[#393027] md:block lg:-bottom-38 lg:size-112"><use href="#icon-spark"/></svg>
+
+        <div class="px-1 pt-2 pb-1 sm:px-0 md:pt-5">
+          <h2 id="contact-title" class="font-editorial text-[clamp(3.5rem,8vw,6.5rem)] leading-[.9] tracking-[-.04em]">Let’s talk<span class="text-[#f49a78]">.</span></h2>
+          <p class="mt-4 max-w-64 text-base leading-relaxed text-[#e2d8ca] sm:text-lg">Have a project in mind? Tell me what you’re working on.</p>
+        </div>
+
+        <!-- The browser validates the fields, then main.js builds a local message preview. -->
+        <form id="contact-form" aria-label="Contact form" aria-describedby="contact-note" class="min-w-0 space-y-4 rounded-2xl bg-paper p-4 text-ink sm:p-6">
+          <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+            <div class="min-w-0">
+              <label for="contact-name" class="mb-1.5 block text-sm font-bold">Name</label>
+              <input id="contact-name" name="name" autocomplete="name" placeholder="Your full name" required class="min-h-11 w-full rounded-lg border border-[#8e7f72] bg-white/65 px-3 py-2 text-base placeholder:text-muted focus-visible:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            </div>
+            <div class="min-w-0">
+              <label for="contact-email" class="mb-1.5 block text-sm font-bold">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required class="min-h-11 w-full rounded-lg border border-[#8e7f72] bg-white/65 px-3 py-2 text-base placeholder:text-muted focus-visible:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="mb-1.5 block text-sm font-bold">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="What would you like to talk about?" required class="min-h-28 w-full resize-y rounded-lg border border-[#8e7f72] bg-white/65 px-3 py-2 text-base placeholder:text-muted focus-visible:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button type="submit" disabled class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-rust px-4 text-sm font-bold text-white transition-colors hover:bg-rust-dark focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rust disabled:cursor-default disabled:opacity-65">
+              Preview message <svg aria-hidden="true" class="size-4"><use href="#icon-down"/></svg>
+            </button>
+            <p id="contact-note" class="max-w-52 text-xs leading-relaxed text-muted">This demo keeps your entries on this page.</p>
+          </div>
+
+          <div id="contact-preview" role="region" aria-labelledby="contact-preview-title" tabindex="-1" hidden class="rounded-xl border border-line bg-[#f3efe6] p-4 wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            <h3 id="contact-preview-title" class="font-bold">Message preview</h3>
+            <p id="contact-preview-sender" class="mt-1 text-sm text-muted"></p>
+            <p id="contact-preview-message" class="mt-3 text-sm leading-relaxed whitespace-pre-wrap"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- The oversized name stacks on phones and aligns on a shared baseline on wider screens. -->
+  <footer class="border-t border-line bg-[#f3efe6]">
+    <div class="mx-auto max-w-314 px-5 sm:px-8 lg:px-10">
+      <p class="flex flex-col items-center justify-center gap-x-[.1em] gap-y-[.17em] py-9 text-[clamp(3.5rem,17vw,7.25rem)] leading-[.85] sm:flex-row sm:flex-wrap sm:items-baseline sm:py-12 sm:text-[clamp(5rem,13vw,11.75rem)] lg:py-16">
+        <span class="font-extrabold tracking-[-.085em]">Kong</span>
+        <span class="font-editorial text-[1.08em] tracking-[-.05em] text-rust italic">SokChhean</span>
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line py-3 text-sm sm:py-4">
+        <p class="text-muted">© Kong SokChhean</p>
+        <a href="#top" class="inline-flex min-h-10 items-center gap-2 rounded-sm font-bold transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust">
+          Back to top <svg aria-hidden="true" class="size-4"><use href="#icon-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- main.js fills this shared dialog with details from the selected project card. -->
+  <dialog id="project-dialog" aria-labelledby="dialog-title" class="m-auto max-h-[calc(100dvh-2rem)] w-[min(calc(100%-2rem),38rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+    <div class="relative p-5 sm:p-7">
+      <!-- The dialog form lets the browser handle the Close button. -->
+      <form method="dialog" class="absolute top-4 right-4 sm:top-6 sm:right-6">
+        <button type="submit" aria-label="Close project details" autofocus class="grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-rust hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rust">
+          <svg aria-hidden="true" class="size-5"><use href="#icon-close"/></svg>
+        </button>
+      </form>
+      <p id="dialog-category" class="pr-12 text-xs font-bold tracking-wider text-rust uppercase"></p>
+      <h2 id="dialog-title" class="mt-1 pr-12 text-4xl font-extrabold tracking-[-.07em]"></h2>
+      <img id="dialog-image" alt="" width="960" height="720" class="mt-5 aspect-[4/3] w-full rounded-xl object-cover">
+      <p id="dialog-description" class="mt-4 text-base leading-relaxed text-muted"></p>
+    </div>
+  </dialog>
+</body>
+</html>

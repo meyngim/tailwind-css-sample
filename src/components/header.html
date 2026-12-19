@@ -1,0 +1,33 @@
+<!-- The sticky header stays at the top, and its layer keeps the menu above page content. -->
+<header class="sticky top-0 z-30 border-b border-line bg-paper">
+  <nav aria-label="Main navigation" class="relative mx-auto grid h-18 max-w-314 grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:h-20 lg:px-10">
+    <a href="#top" class="inline-flex w-fit items-center gap-2.5 rounded-sm font-bold tracking-[-.045em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust">
+      <span aria-hidden="true" class="grid size-9 place-items-center rounded-[.65rem] bg-rust text-sm font-extrabold tracking-[-.06em] text-white">KS.</span>
+      Kong SokChhean
+    </a>
+
+    <ul class="hidden items-center gap-9 text-sm font-semibold text-muted md:flex">
+      <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#work">Work</a></li>
+      <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#about">About</a></li>
+      <li><a class="rounded-sm transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust" href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="hidden items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-rust hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust md:inline-flex md:justify-self-end">
+      Let’s talk <svg aria-hidden="true" class="size-4"><use href="#icon-up-right"/></svg>
+    </a>
+
+    <!-- Update both link lists when adding a section. The mobile menu uses native details behavior. -->
+    <details id="mobile-menu" class="group md:hidden">
+      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line text-ink hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust [&::-webkit-details-marker]:hidden">
+        <span class="sr-only">Toggle navigation</span>
+        <svg aria-hidden="true" class="size-5 group-open:hidden"><use href="#icon-menu"/></svg>
+        <svg aria-hidden="true" class="hidden size-5 group-open:block"><use href="#icon-close"/></svg>
+      </summary>
+      <ul class="absolute inset-x-5 top-full z-10 mt-2 space-y-1 rounded-2xl border border-line bg-paper p-2 text-sm font-semibold shadow-lg sm:inset-x-8">
+        <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#work">Work</a></li>
+        <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#about">About</a></li>
+        <li><a class="block rounded-xl px-4 py-3 hover:bg-rust/8 focus-visible:outline-2 focus-visible:outline-rust" href="#contact">Contact</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>

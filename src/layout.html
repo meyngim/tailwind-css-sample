@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Edit src/layout.html and its partials, then run node scripts/build.mjs to regenerate index.html. -->
+<!-- Scroll padding gives section links room to land below the sticky header. -->
+<html lang="en" class="scroll-pt-19 motion-safe:scroll-smooth lg:scroll-pt-21">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kong SokChhean’s portfolio for web design and front-end development.">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>Kong SokChhean — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- These theme values define the shared colors and fonts used by Tailwind classes. -->
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-editorial: "Instrument Serif", Georgia, serif;
+      --color-paper: #f8f5ee;
+      --color-ink: #211e1a;
+      --color-muted: #655e55;
+      --color-line: #ddd6ca;
+      --color-rust: #a9361b;
+      --color-rust-dark: #862811;
+    }
+  </style>
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body id="top" class="bg-paper font-sans text-ink antialiased selection:bg-rust selection:text-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- include: components/icons.html -->
+
+  <!-- include: components/header.html -->
+
+  <!-- The build script inserts the HTML files below in this order. -->
+  <main id="main" tabindex="-1">
+    <!-- include: sections/hero.html -->
+
+    <!-- include: sections/work.html -->
+
+    <!-- include: sections/about.html -->
+
+    <!-- include: sections/contact.html -->
+  </main>
+
+  <!-- include: components/footer.html -->
+
+  <!-- include: components/project-dialog.html -->
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- main.js fills this shared dialog with details from the selected project card. -->
+<dialog id="project-dialog" aria-labelledby="dialog-title" class="m-auto max-h-[calc(100dvh-2rem)] w-[min(calc(100%-2rem),38rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+  <div class="relative p-5 sm:p-7">
+    <!-- The dialog form lets the browser handle the Close button. -->
+    <form method="dialog" class="absolute top-4 right-4 sm:top-6 sm:right-6">
+      <button type="submit" aria-label="Close project details" autofocus class="grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-rust hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rust">
+        <svg aria-hidden="true" class="size-5"><use href="#icon-close"/></svg>
+      </button>
+    </form>
+    <p id="dialog-category" class="pr-12 text-xs font-bold tracking-wider text-rust uppercase"></p>
+    <h2 id="dialog-title" class="mt-1 pr-12 text-4xl font-extrabold tracking-[-.07em]"></h2>
+    <img id="dialog-image" alt="" width="960" height="720" class="mt-5 aspect-[4/3] w-full rounded-xl object-cover">
+    <p id="dialog-description" class="mt-4 text-base leading-relaxed text-muted"></p>
+  </div>
+</dialog>
